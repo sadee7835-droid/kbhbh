@@ -1,0 +1,14 @@
+{
+  "name": "anon-msg-page",
+  "version": "1.0.0",
+  "description": "Zero-dependency anonymous Q&A page with a privacy-first Discord webhook relay.",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/webhook.test.js"
+  }
+}

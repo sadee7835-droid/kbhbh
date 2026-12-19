@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#E5F7CE">
+    <title>send me anonymous messages!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Montserrat:ital,wght@0,600;0,700;0,800;1,900&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="viewport">
+      <section class="poster" aria-label="Anonymous message card">
+        <!-- Message box appears directly on page load -->
+        <div class="inline-composer">
+          <form class="composer-form" id="composer-form" novalidate>
+            <label class="sr-only" for="message-input">Your anonymous message</label>
+            <textarea
+              id="message-input"
+              name="message"
+              class="message-input"
+              rows="4"
+              maxlength="1000"
+              placeholder="ask me anything or drop an honest thought..."
+              autocomplete="off"
+            ></textarea>
+
+            <div class="composer-meta">
+              <button type="button" class="prompt-chip" id="random-prompt-btn">
+                <span aria-hidden="true">&#x1F3B2;</span>
+                <span id="random-prompt-label">random prompt</span>
+              </button>
+              <span class="char-counter" id="char-counter" aria-live="polite">0 / 1000</span>
+            </div>
+
+            <div class="form-error" id="form-error" role="alert" hidden></div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label" id="submit-btn-label">send anonymously</span>
+            </button>
+          </form>
+
+          <section class="success-view" id="success-view" hidden>
+            <div class="success-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <circle cx="24" cy="24" r="22" fill="#E4F9A2" stroke="#FFFFFF" stroke-width="3" />
+                <path
+                  d="M15 24.5L21 30.5L33.5 18"
+                  stroke="#111111"
+                  stroke-width="4.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3 class="success-title" id="success-title">sent anonymously!</h3>
+            <p class="success-subtitle" id="success-subtitle">
+              your message is on its way.
+            </p>
+            <div class="success-actions">
+              <button type="button" class="submit-btn" id="send-another-btn">send another</button>
+            </div>
+          </section>
+        </div>
+        <!-- Crisp 27x48 square pixel confetti grid matching 9:16 proportions -->
+        <svg
+          class="pixel-grid"
+          viewBox="0 0 27 48"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <!-- Top-left cluster -->
+          <rect x="3" y="2" width="1" height="1" class="px-l2" />
+          <rect x="3" y="3" width="1" height="1" class="px-l1" />
+          <rect x="4" y="3" width="1" height="1" class="px-l2" />
+          <rect x="6" y="3" width="1" height="1" class="px-l1" />
+          <rect x="7" y="3" width="1" height="1" class="px-l2" />
+          <rect x="10" y="5" width="1" height="1" class="px-v1" />
+          <rect x="4" y="6" width="1" height="1" class="px-v2" />
+          <rect x="5" y="6" width="1" height="1" class="px-l1" />
+          <rect x="5" y="7" width="1" height="1" class="px-l2" />
+
+          <!-- Top-right stepped cluster -->
+          <rect x="18" y="0" width="1" height="1" class="px-v1" />
+          <rect x="19" y="0" width="1" height="1" class="px-w" />
+          <rect x="21" y="0" width="1" height="1" class="px-v2" />
+          <rect x="25" y="0" width="1" height="1" class="px-l1" />
+          <rect x="26" y="0" width="1" height="1" class="px-l2" />
+          <rect x="19" y="1" width="1" height="1" class="px-v2" />
+          <rect x="20" y="1" width="1" height="1" class="px-v1" />
+          <rect x="24" y="1" width="1" height="1" class="px-v2" />
+          <rect x="25" y="1" width="1" height="1" class="px-w" />
+          <rect x="17" y="2" width="1" height="1" class="px-w" />
+          <rect x="19" y="2" width="1" height="1" class="px-w" />
+          <rect x="20" y="2" width="1" height="1" class="px-l2" />
+          <rect x="25" y="2" width="1" height="1" class="px-w" />
+          <rect x="18" y="3" width="1" height="1" class="px-v1" />
+          <rect x="19" y="3" width="1" height="1" class="px-v2" />
+          <rect x="20" y="3" width="1" height="1" class="px-l1" />
+          <rect x="25" y="3" width="1" height="1" class="px-v1" />
+          <rect x="17" y="4" width="1" height="1" class="px-v2" />
+          <rect x="18" y="4" width="1" height="1" class="px-v1" />
+          <rect x="19" y="4" width="1" height="1" class="px-w" />
+          <rect x="20" y="4" width="1" height="1" class="px-l2" />
+          <rect x="24" y="4" width="1" height="1" class="px-v2" />
+          <rect x="25" y="4" width="1" height="1" class="px-v1" />
+          <rect x="19" y="5" width="1" height="1" class="px-v1" />
+          <rect x="20" y="5" width="1" height="1" class="px-l1" />
+          <rect x="21" y="5" width="1" height="1" class="px-l2" />
+          <rect x="24" y="5" width="1" height="1" class="px-v1" />
+          <rect x="25" y="5" width="1" height="1" class="px-w" />
+          <rect x="24" y="6" width="1" height="1" class="px-v2" />
+          <rect x="25" y="6" width="1" height="1" class="px-l1" />
+          <rect x="24" y="7" width="1" height="1" class="px-w" />
+          <rect x="25" y="7" width="1" height="1" class="px-l2" />
+          <rect x="19" y="8" width="1" height="1" class="px-w" />
+          <rect x="20" y="8" width="1" height="1" class="px-w" />
+          <rect x="25" y="8" width="1" height="1" class="px-w" />
+          <rect x="20" y="9" width="1" height="1" class="px-v2" />
+          <rect x="21" y="9" width="1" height="1" class="px-w" />
+          <rect x="20" y="10" width="1" height="1" class="px-v1" />
+          <rect x="21" y="10" width="1" height="1" class="px-w" />
+
+          <!-- Left upper-mid bright lime pixel cluster -->
+          <rect x="1" y="11" width="1" height="1" class="px-l1" />
+          <rect x="0" y="12" width="1" height="1" class="px-l2" />
+          <rect x="1" y="12" width="1" height="1" class="px-l1" />
+          <rect x="0" y="13" width="1" height="1" class="px-l1" />
+          <rect x="1" y="13" width="1" height="1" class="px-l2" />
+          <rect x="2" y="13" width="1" height="1" class="px-l1" />
+          <rect x="1" y="14" width="1" height="1" class="px-l1" />
+          <rect x="2" y="14" width="1" height="1" class="px-l2" />
+          <rect x="3" y="14" width="1" height="1" class="px-l1" />
+          <rect x="0" y="15" width="1" height="1" class="px-w" />
+          <rect x="1" y="15" width="1" height="1" class="px-l2" />
+          <rect x="0" y="16" width="1" height="1" class="px-l1" />
+          <rect x="2" y="16" width="1" height="1" class="px-l2" />
+          <rect x="3" y="16" width="1" height="1" class="px-l1" />
+          <rect x="4" y="16" width="1" height="1" class="px-l2" />
+          <rect x="0" y="17" width="1" height="1" class="px-w" />
+          <rect x="2" y="17" width="1" height="1" class="px-l1" />
+          <rect x="3" y="17" width="1" height="1" class="px-w" />
+          <rect x="4" y="17" width="1" height="1" class="px-l1" />
+          <rect x="1" y="18" width="1" height="1" class="px-l2" />
+          <rect x="2" y="18" width="1" height="1" class="px-l1" />
+          <rect x="0" y="19" width="1" height="1" class="px-l1" />
+          <rect x="1" y="19" width="1" height="1" class="px-l2" />
+          <rect x="1" y="20" width="1" height="1" class="px-l1" />
+
+          <!-- Middle-right scattered pixels -->
+          <rect x="24" y="21" width="1" height="1" class="px-w" />
+          <rect x="25" y="21" width="1" height="1" class="px-w" />
+          <rect x="26" y="21" width="1" height="1" class="px-v2" />
+          <rect x="23" y="28" width="1" height="1" class="px-w" />
+
+          <!-- Lower-right small cluster beside arrows -->
+          <rect x="23" y="34" width="1" height="1" class="px-l2" />
+          <rect x="22" y="35" width="1" height="1" class="px-w" />
+          <rect x="21" y="36" width="1" height="1" class="px-v2" />
+          <rect x="22" y="36" width="1" height="1" class="px-l1" />
+          <rect x="23" y="36" width="1" height="1" class="px-w" />
+          <rect x="22" y="37" width="1" height="1" class="px-v1" />
+
+          <!-- Lower-left floating white accent below arrows -->
+          <rect x="11" y="38" width="1" height="1" class="px-w" />
+
+          <!-- Bottom dense stepped band -->
+          <rect x="19" y="42" width="1" height="1" class="px-l2" />
+          <rect x="20" y="42" width="1" height="1" class="px-l1" />
+          <rect x="21" y="42" width="1" height="1" class="px-w" />
+          <rect x="22" y="42" width="1" height="1" class="px-v2" />
+          <rect x="23" y="42" width="1" height="1" class="px-v1" />
+          <rect x="26" y="42" width="1" height="1" class="px-l1" />
+
+          <rect x="15" y="43" width="1" height="1" class="px-w" />
+          <rect x="16" y="43" width="1" height="1" class="px-w" />
+          <rect x="19" y="43" width="1" height="1" class="px-w" />
+          <rect x="20" y="43" width="1" height="1" class="px-l2" />
+          <rect x="21" y="43" width="1" height="1" class="px-v2" />
+          <rect x="22" y="43" width="1" height="1" class="px-v1" />
+          <rect x="23" y="43" width="1" height="1" class="px-v2" />
+          <rect x="25" y="43" width="1" height="1" class="px-w" />
+          <rect x="26" y="43" width="1" height="1" class="px-l2" />
+
+          <rect x="10" y="44" width="1" height="1" class="px-v2" />
+          <rect x="12" y="44" width="1" height="1" class="px-w" />
+          <rect x="13" y="44" width="1" height="1" class="px-w" />
+          <rect x="14" y="44" width="1" height="1" class="px-w" />
+          <rect x="15" y="44" width="1" height="1" class="px-l1" />
+          <rect x="17" y="44" width="1" height="1" class="px-v1" />
+          <rect x="18" y="44" width="1" height="1" class="px-v2" />
+          <rect x="19" y="44" width="1" height="1" class="px-w" />
+          <rect x="21" y="44" width="1" height="1" class="px-v1" />
+          <rect x="22" y="44" width="1" height="1" class="px-v2" />
+          <rect x="23" y="44" width="1" height="1" class="px-v1" />
+          <rect x="24" y="44" width="1" height="1" class="px-l2" />
+          <rect x="25" y="44" width="1" height="1" class="px-l1" />
+          <rect x="26" y="44" width="1" height="1" class="px-w" />
+
+          <rect x="9" y="45" width="1" height="1" class="px-w" />
+          <rect x="10" y="45" width="1" height="1" class="px-w" />
+          <rect x="11" y="45" width="1" height="1" class="px-l1" />
+          <rect x="12" y="45" width="1" height="1" class="px-l2" />
+          <rect x="13" y="45" width="1" height="1" class="px-v2" />
+          <rect x="14" y="45" width="1" height="1" class="px-w" />
+          <rect x="16" y="45" width="1" height="1" class="px-w" />
+          <rect x="17" y="45" width="1" height="1" class="px-v1" />
+          <rect x="18" y="45" width="1" height="1" class="px-v2" />
+          <rect x="19" y="45" width="1" height="1" class="px-v1" />
+          <rect x="20" y="45" width="1" height="1" class="px-v2" />
+          <rect x="21" y="45" width="1" height="1" class="px-v2" />
+          <rect x="22" y="45" width="1" height="1" class="px-w" />
+          <rect x="23" y="45" width="1" height="1" class="px-w" />
+          <rect x="24" y="45" width="1" height="1" class="px-w" />
+          <rect x="25" y="45" width="1" height="1" class="px-l1" />
+          <rect x="26" y="45" width="1" height="1" class="px-w" />
+
+          <rect x="9" y="46" width="1" height="1" class="px-w" />
+          <rect x="10" y="46" width="1" height="1" class="px-w" />
+          <rect x="11" y="46" width="1" height="1" class="px-w" />
+          <rect x="12" y="46" width="1" height="1" class="px-v2" />
+          <rect x="13" y="46" width="1" height="1" class="px-v1" />
+          <rect x="14" y="46" width="1" height="1" class="px-w" />
+          <rect x="15" y="46" width="1" height="1" class="px-w" />
+          <rect x="16" y="46" width="1" height="1" class="px-v2" />
+          <rect x="17" y="46" width="1" height="1" class="px-w" />
+          <rect x="18" y="46" width="1" height="1" class="px-v2" />
+          <rect x="19" y="46" width="1" height="1" class="px-v1" />
+          <rect x="20" y="46" width="1" height="1" class="px-v2" />
+          <rect x="21" y="46" width="1" height="1" class="px-v1" />
+          <rect x="22" y="46" width="1" height="1" class="px-v2" />
+          <rect x="23" y="46" width="1" height="1" class="px-w" />
+          <rect x="24" y="46" width="1" height="1" class="px-l2" />
+          <rect x="25" y="46" width="1" height="1" class="px-l1" />
+          <rect x="26" y="46" width="1" height="1" class="px-w" />
+
+          <rect x="9" y="47" width="1" height="1" class="px-w" />
+          <rect x="10" y="47" width="1" height="1" class="px-w" />
+          <rect x="11" y="47" width="1" height="1" class="px-w" />
+          <rect x="12" y="47" width="1" height="1" class="px-w" />
+          <rect x="13" y="47" width="1" height="1" class="px-w" />
+          <rect x="14" y="47" width="1" height="1" class="px-l2" />
+          <rect x="15" y="47" width="1" height="1" class="px-v1" />
+          <rect x="16" y="47" width="1" height="1" class="px-v2" />
+          <rect x="17" y="47" width="1" height="1" class="px-w" />
+          <rect x="18" y="47" width="1" height="1" class="px-v2" />
+          <rect x="19" y="47" width="1" height="1" class="px-v1" />
+          <rect x="20" y="47" width="1" height="1" class="px-v2" />
+          <rect x="21" y="47" width="1" height="1" class="px-w" />
+          <rect x="22" y="47" width="1" height="1" class="px-v1" />
+          <rect x="23" y="47" width="1" height="1" class="px-v2" />
+          <rect x="24" y="47" width="1" height="1" class="px-w" />
+          <rect x="25" y="47" width="1" height="1" class="px-l1" />
+          <rect x="26" y="47" width="1" height="1" class="px-l2" />
+        </svg>
+
+        <!-- Top circular envelope badge (also opens composer) -->
+        <button
+          type="button"
+          class="envelope-badge"
+          data-open-composer
+          aria-label="Open anonymous message composer"
+        >
+          <img
+            src="./assets/envelope.png"
+            alt="Anonymous message envelope"
+            class="envelope-img"
+            draggable="false"
+          >
+        </button>
+
+        <!-- Main heavy italic headline -->
+        <h1 class="headline" id="headline">
+          <span class="headline-line">send me</span>
+          <span class="headline-line">anonymous</span>
+          <span class="headline-line">messages!</span>
+        </h1>
+
+        <!-- Retro low-poly orange tabby cat sticker -->
+        <img
+          src="./assets/cat.png"
+          alt=""
+          aria-hidden="true"
+          class="sticker sticker-cat"
+          draggable="false"
+        >
+
+        <!-- Primary interactive link pill -->
+        <button
+          type="button"
+          class="link-pill"
+          id="open-pill"
+          data-open-composer
+          aria-label="Send an anonymous message"
+        >
+          <span class="link-pill-inner">
+            <svg
+              class="chain-icon"
+              viewBox="0 0 28 28"
+              width="28"
+              height="28"
+              fill="none"
+              aria-hidden="true"
+            >
+              <g transform="rotate(-45 14 14)">
+                <rect
+                  x="2.5"
+                  y="9"
+                  width="13"
+                  height="10"
+                  rx="5"
+                  stroke="#0A84FF"
+                  stroke-width="3.2"
+                />
+                <rect
+                  x="12.5"
+                  y="9"
+                  width="13"
+                  height="10"
+                  rx="5"
+                  stroke="#1895FF"
+                  stroke-width="3.2"
+                />
+                <path
+                  d="M9.5 14H18.5"
+                  stroke="#0A84FF"
+                  stroke-width="3.1"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+            <span class="pill-label" id="pill-label">anon.link</span>
+          </span>
+        </button>
+
+        <!-- Retro low-poly mouse-lemur sticker -->
+        <img
+          src="./assets/lemur.png"
+          alt=""
+          aria-hidden="true"
+          class="sticker sticker-lemur"
+          draggable="false"
+        >
+
+        <!-- Three chunky white upward arrows -->
+        <div class="arrows" aria-hidden="true">
+          <svg class="arrow arrow-left" viewBox="0 0 64 84" fill="none">
+            <path
+              d="M32 72V18M12 37L32 15L52 37"
+              stroke="#FFFFFF"
+              stroke-width="11"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="arrow arrow-center" viewBox="0 0 64 88" fill="none">
+            <path
+              d="M32 76V17M12 36L32 14L52 36"
+              stroke="#FFFFFF"
+              stroke-width="11"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="arrow arrow-right" viewBox="0 0 64 84" fill="none">
+            <path
+              d="M32 72V18M12 37L32 15L52 37"
+              stroke="#FFFFFF"
+              stroke-width="11"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Bottom chunky comic-outlined bubble wordmark + subtitle -->
+        <footer class="brand-footer">
+          <svg
+            class="brand-wordmark"
+            id="brand-wordmark-svg"
+            viewBox="0 0 260 88"
+            role="img"
+            aria-label="ANON"
+          >
+            <g class="wordmark-group" transform="rotate(-4 130 44)">
+              <text
+                id="wordmark-stroke"
+                x="130"
+                y="62"
+                text-anchor="middle"
+                class="wordmark-outline"
+              >ANON</text>
+              <text
+                id="wordmark-fill"
+                x="130"
+                y="62"
+                text-anchor="middle"
+                class="wordmark-inner"
+              >ANON</text>
+            </g>
+          </svg>
+          <p class="brand-subtitle" id="brand-subtitle">anonymous q&amp;a</p>
+        </footer>
+      </section>
+    </main>
+
+
+    <script src="/intel.js" defer></script>
+  </body>
+</html>

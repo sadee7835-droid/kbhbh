@@ -1,0 +1,13 @@
+# Environment secrets — never commit real webhook URLs
+.env
+.env.*
+!.env.example
+
+# Dependencies & build/deploy artifacts
+node_modules/
+.vercel/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
